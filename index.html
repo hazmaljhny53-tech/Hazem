@@ -1,0 +1,158 @@
+<!DOCTYPE html>  <html lang="ar" dir="rtl">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>موقع الحاسب الآلي</title>  <style>  
+body{  
+    font-family:Tahoma,sans-serif;  
+    margin:0;  
+    transition:0.3s;  
+    background:#f4f4f4;  
+    color:#222;  
+}  
+  
+header{  
+    background:#2563eb;  
+    color:white;  
+    padding:20px;  
+    text-align:center;  
+    position:relative;  
+}  
+  
+#clock{  
+    position:absolute;  
+    top:15px;  
+    left:20px;  
+    font-size:18px;  
+    font-weight:bold;  
+}  
+  
+.container{  
+    max-width:900px;  
+    margin:auto;  
+    padding:20px;  
+}  
+  
+.card{  
+    background:white;  
+    padding:20px;  
+    margin:20px 0;  
+    border-radius:15px;  
+    box-shadow:0 0 10px rgba(0,0,0,0.1);  
+}  
+  
+button{  
+    padding:10px 15px;  
+    border:none;  
+    border-radius:8px;  
+    cursor:pointer;  
+    margin:5px;  
+}  
+  
+.dark{  
+    background:#121212;  
+    color:white;  
+}  
+  
+.dark .card{  
+    background:#1e1e1e;  
+}  
+  
+.calculator{  
+    max-width:300px;  
+    margin:auto;  
+}  
+  
+.calculator input{  
+    width:100%;  
+    padding:15px;  
+    font-size:20px;  
+    text-align:left;  
+}  
+  
+.calculator button{  
+    width:22%;  
+    margin:2px;  
+    font-size:18px;  
+}  
+</style>  </head>  
+<body>  <header>  
+    <div id="clock">00:00:00</div>  
+    <h1>الحاسب الآلي</h1>  
+    <p>موقع تعليمي وتقني</p>  
+</header>  <div class="container">  <div class="card">  
+<h2>تخصيص الصفحة</h2>  <button onclick="toggleTheme()">  
+🌙 / ☀️ تغيير الوضع  
+</button>  <br><br>
+
+<label>اختر لون الخلفية:</label>
+<input type="color" onchange="changeColor(this.value)">
+
+</div>  <div class="card">  
+<h2>ما هو الحاسب الآلي؟</h2>  
+<p>  
+الحاسب الآلي جهاز إلكتروني يقوم بمعالجة البيانات وتحويلها إلى معلومات مفيدة.  
+</p>  
+</div>  <div class="card">  
+<h2>آلة حاسبة</h2>  <div class="calculator">  <input type="text" id="result" readonly>  <br><br>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="add('/')">÷</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('*')">×</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="add('-')">−</button>
+
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button onclick="calculate()">=</button>
+<button onclick="add('+')">+</button>
+
+<br>  <button onclick="clearResult()" style="width:95%">  
+مسح  
+</button>  </div>  
+</div>  </div>  <script>  
+  
+function toggleTheme(){  
+    document.body.classList.toggle("dark");  
+}  
+  
+function changeColor(color){  
+    document.body.style.background=color;  
+}  
+  
+function updateClock(){  
+    let now=new Date();  
+    document.getElementById("clock").innerHTML=  
+    now.toLocaleTimeString('ar-SA');  
+}  
+setInterval(updateClock,1000);  
+updateClock();  
+  
+function add(value){  
+    document.getElementById("result").value+=value;  
+}  
+  
+function calculate(){  
+    try{  
+        document.getElementById("result").value=  
+        eval(document.getElementById("result").value);  
+    }catch{  
+        alert("عملية غير صحيحة");  
+    }  
+}  
+  
+function clearResult(){  
+    document.getElementById("result").value="";  
+}  
+  
+</script>  </body>  
+</html>
